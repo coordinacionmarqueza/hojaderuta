@@ -1,0 +1,9 @@
+{
+  "name": "marqueza-hoja-de-ruta",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  }
+}

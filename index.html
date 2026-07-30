@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Marqueza · Hoja de Ruta Modelos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a07; --panel:#151209; --panel2:#1c1810; --line:#2c2515; --line2:#3d3420;
+  --gold:#d4af37; --gold2:#a98a2e; --text:#ece5d3; --muted:#9a9078; --danger:#c0564f;
+  --ok:#7fae6d; --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.45;
+  background-image:radial-gradient(ellipse 900px 400px at 50% -100px, rgba(212,175,55,.06), transparent);}
+h1,h2,h3,.display{font-family:'Marcellus',serif;font-weight:400;letter-spacing:.04em}
+input,textarea,select,button{font-family:inherit;font-size:inherit;color:var(--text)}
+input,textarea,select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;transition:border-color .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold2)}
+textarea{resize:vertical;min-height:60px}
+select{cursor:pointer}
+button{cursor:pointer;border:none;background:none}
+::placeholder{color:#5f5742}
+
+/* ===== barra superior ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,10,7,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand .m{font-family:'Marcellus',serif;font-size:22px;color:var(--gold);letter-spacing:.14em}
+.brand .sub{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.topbar .spacer{flex:1}
+.who{display:flex;align-items:center;gap:6px}
+.who input{width:130px;padding:5px 8px;font-size:12px}
+.who label{font-size:11px;color:var(--muted);white-space:nowrap}
+.savechip{font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.savechip.saving{color:var(--gold);border-color:var(--gold2)}
+.savechip.saved{color:var(--ok)}
+.savechip.error{color:var(--danger);border-color:var(--danger)}
+.btn{background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:6px 12px;font-size:12.5px;transition:.15s}
+.btn:hover{border-color:var(--gold2);color:var(--gold)}
+.btn.gold{background:linear-gradient(160deg,#d9b642,#a9852a);color:#171205;font-weight:600;border:none}
+.btn.gold:hover{filter:brightness(1.08);color:#171205}
+.btn.small{padding:3px 9px;font-size:11.5px}
+.btn.danger:hover{border-color:var(--danger);color:var(--danger)}
+
+/* ===== pestañas ===== */
+.tabs{display:flex;gap:6px;padding:12px 18px 0;flex-wrap:wrap;align-items:center}
+.tab{display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:9px 9px 0 0;border:1px solid var(--line);
+  border-bottom:none;background:var(--panel);color:var(--muted);font-size:12.5px;transition:.15s}
+.tab .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tab:hover{color:var(--text)}
+.tab.active{background:var(--panel2);color:var(--gold);border-color:var(--line2);font-weight:600}
+.tab.special{border-style:dashed}
+
+/* ===== hoja ===== */
+.sheet{max-width:1240px;margin:0 auto;padding:0 18px 80px}
+.band{border-radius:0 var(--radius) var(--radius) var(--radius);padding:18px 20px;margin-bottom:18px;
+  display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid var(--line2);position:relative;overflow:hidden}
+.band::before{content:'';position:absolute;inset:0;background:var(--platcolor,#cc3344);opacity:.16}
+.band::after{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--platcolor,#cc3344)}
+.band>*{position:relative}
+.photo{width:96px;height:96px;border-radius:50%;border:2px solid var(--gold2);object-fit:cover;cursor:pointer;background:var(--panel2);flex-shrink:0}
+.photo.empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:10px;text-align:center;padding:6px}
+.band .name input{font-family:'Marcellus',serif;font-size:24px;background:transparent;border:none;border-bottom:1px dashed transparent;padding:2px 0;border-radius:0;color:var(--text)}
+.band .name input:focus{border-bottom-color:var(--gold2)}
+.band .platrow{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.band select{width:auto;min-width:150px}
+.platlabel input{width:170px;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:18px;overflow:hidden}
+.card>.hd{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line)}
+.card>.hd h2{margin:0;font-size:15px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.card>.hd .hint{font-size:11px;color:var(--muted)}
+.card>.hd .spacer{flex:1}
+.card>.bd{padding:14px 16px}
+
+/* habilidades */
+.skilltable{width:100%;border-collapse:collapse}
+.skilltable th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 8px;font-weight:600}
+.skilltable td{padding:6px 8px;vertical-align:top;border-top:1px solid var(--line)}
+.skilltable td:first-child{width:170px;font-weight:500}
+.stars{white-space:nowrap;width:120px}
+.stars button{font-size:16px;color:#4a4128;padding:0 1px;transition:.1s}
+.stars button.on{color:var(--gold)}
+.stars button:hover{transform:scale(1.2)}
+.skilltable textarea{min-height:44px;font-size:12.5px}
+.rowdel{color:var(--muted);font-size:14px;padding:2px 6px}
+.rowdel:hover{color:var(--danger)}
+
+/* chips juguetes */
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line2);border-radius:20px;padding:4px 6px 4px 12px;font-size:12.5px}
+.chip button{color:var(--muted);font-size:13px}
+.chip button:hover{color:var(--danger)}
+.chips input{width:200px}
+
+/* metas */
+.goalswrap{overflow-x:auto}
+.goals{border-collapse:collapse;min-width:900px;width:100%}
+.goals th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:5px 6px;text-align:left;font-weight:600}
+.goals td{padding:4px 5px;border-top:1px solid var(--line);vertical-align:top}
+.goals td.metalabel{width:78px}
+.goals td.metalabel input{font-weight:600;color:var(--gold);background:transparent;border-color:transparent;padding:6px 4px}
+.goals td.metalabel input:focus{border-color:var(--gold2);background:var(--panel2)}
+.goals .price input{width:64px;text-align:right}
+.goals textarea{min-height:38px;font-size:12px;padding:5px 7px}
+
+/* grids genéricos */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.minitable{width:100%;border-collapse:collapse}
+.minitable td{padding:4px 4px;border-top:1px solid var(--line);vertical-align:middle}
+.minitable td:first-child{padding-left:0}
+.minitable input{font-size:12.5px;padding:6px 8px}
+.fieldrow{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.fieldrow label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* monitoreo */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.day{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.day h3{margin:0 0 8px;font-size:12px;color:var(--gold);letter-spacing:.16em}
+.slot{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}
+.slot input[type=checkbox]{width:16px;height:16px;margin-top:9px;accent-color:var(--gold)}
+.slot .slotmain{flex:1;display:flex;flex-direction:column;gap:4px}
+.slot .obs{font-size:11.5px;padding:4px 7px}
+.addslot{font-size:11.5px;color:var(--muted);padding:3px 0}
+.addslot:hover{color:var(--gold)}
+
+/* tareas globales */
+.shift{margin-bottom:24px}
+.shift .shifthd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.shift .shifthd h2{margin:0;font-size:16px;color:var(--gold);letter-spacing:.2em}
+.shift .shifthd .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold2),transparent)}
+.taskswrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tasks{border-collapse:collapse;min-width:760px;width:100%}
+.tasks th{background:var(--panel2);padding:8px;border-bottom:1px solid var(--line2);font-size:12px;min-width:150px}
+.tasks th .mname{display:flex;gap:4px;align-items:center}
+.tasks th input{font-weight:600;font-size:12px;padding:5px 7px}
+.tasks th.daycol,.tasks td.daycol{min-width:92px;width:92px;font-size:10.5px;letter-spacing:.12em;color:var(--gold);
+  text-transform:uppercase;font-weight:600;background:var(--panel2);text-align:left;padding:8px}
+.tasks td{border-top:1px solid var(--line);padding:5px;vertical-align:top}
+.tasks .taskitem{display:flex;gap:4px;margin-bottom:4px}
+.tasks .taskitem input{font-size:11.5px;padding:4px 7px}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.modal{background:var(--panel);border:1px solid var(--line2);border-radius:14px;max-width:680px;width:100%;padding:20px 22px}
+.modal h2{margin:0 0 4px;color:var(--gold);font-size:18px}
+.modal .sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+.catsec{margin-bottom:18px}
+.catsec h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.platitem{display:grid;grid-template-columns:1fr 46px 130px 30px;gap:8px;margin-bottom:6px;align-items:center}
+.platitem input[type=color]{padding:2px;height:34px;cursor:pointer}
+.addline{display:flex;gap:8px;margin-top:6px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--gold2);
+  color:var(--gold);padding:9px 18px;border-radius:24px;font-size:12.5px;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.warnbar{background:#2b2210;border-bottom:1px solid #6b5418;color:#d9b642;font-size:12px;padding:7px 18px;display:none}
+.warnbar.show{display:block}
+.empty{color:var(--muted);font-size:12.5px;font-style:italic}
+.sectionlist .item{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.sectionlist .item textarea{min-height:44px}
+.footer{max-width:1240px;margin:0 auto;padding:10px 18px 30px;color:#5f5742;font-size:11px;letter-spacing:.06em;text-align:center}
+@media(max-width:640px){
+  .band{padding:14px}
+  .photo{width:72px;height:72px}
+  .band .name input{font-size:19px;width:100%}
+  .fieldrow{grid-template-columns:1fr}
+  .skilltable td:first-child{width:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="m">MARQUEZA</span><span class="sub">Hoja de Ruta · Modelos</span></div>
+  <div class="spacer"></div>
+  <div class="who"><label for="who">Editas como</label><input id="who" placeholder="tu nombre" oninput="setWho(this.value)"></div>
+  <span class="savechip" id="savechip" onclick="runDiag()" style="cursor:pointer" title="Clic para diagnosticar el guardado">Cargando…</span>
+  <button class="btn" onclick="openCatalogs()">⚙ Catálogos</button>
+  <button class="btn gold" onclick="addModel()">+ Añadir modelo</button>
+</div>
+<div class="warnbar" id="warnbar">Sin conexión con el guardado compartido: los cambios se están guardando solo en este dispositivo. Verifica el Blob store en Vercel.</div>
+
+<div class="tabs" id="tabs"></div>
+<div class="sheet" id="main"></div>
+<div class="footer">MARQUEZA · uso interno · los cambios se guardan automáticamente para todo el equipo</div>
+<div class="toast" id="toast"></div>
+<div id="modalroot"></div>
+
+<script src="config.js"></script>
+<script src="seed.js"></script>
+<script>
+/* ================= ESTADO ================= */
+let state = null;
+let currentTab = null;       // id de modelo o 'TAREAS'
+let dirty = false;
+let saveTimer = null;
+let polling = null;
+let remoteOK = true;
+const DAYS = ["DOMINGO","LUNES","MARTES","MIERCOLES","JUEVES","VIERNES","SABADO"];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const uid = () => Math.random().toString(36).slice(2,9);
+
+/* ===== Modo de guardado: Supabase (recomendado) o funciones /api (legado) ===== */
+const CFG = (typeof window!=='undefined' && window.CONFIG) || {};
+const MODE = (CFG.SUPABASE_URL && CFG.SUPABASE_KEY) ? 'supabase' : 'api';
+const SB = { url: String(CFG.SUPABASE_URL||'').replace(/\/+$/,''), key: CFG.SUPABASE_KEY||'' };
+let photoCache = {};   // fotos guardadas aparte del estado (id de modelo → dataURL)
+
+function sbHeaders(extra){
+  return Object.assign({ apikey: SB.key, Authorization: 'Bearer '+SB.key, 'Content-Type':'application/json' }, extra||{});
+}
+async function sbFetch(path, opts){
+  opts = opts || {};
+  return fetch(SB.url + path, Object.assign({}, opts, { headers: sbHeaders(opts.headers) }));
+}
+async function sbErrorCode(r){
+  let j = null; try{ j = await r.json(); }catch(e){}
+  if(r.status===401 || r.status===403) return 'sbauth';
+  if(r.status===404 || (j && (j.code==='42P01' || /does not exist/i.test(j.message||'')))) return 'sbtable';
+  return 'server';
+}
+
+function getPath(path){ let o=state; for(const p of path.split('.')){ o=o[p]; if(o==null) return o; } return o; }
+function U(path, value){  // actualizar un valor sin re-render
+  const parts = path.split('.'); let o = state;
+  for(let i=0;i<parts.length-1;i++) o = o[parts[i]];
+  o[parts[parts.length-1]] = value;
+  markDirty();
+}
+function UC(path, checked){ U(path, !!checked); }
+
+function markDirty(){
+  dirty = true;
+  setChip('saving','Guardando…');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveRemote, 1200);
+}
+function setChip(cls,txt){ const c=$('savechip'); c.className='savechip '+cls; c.textContent=txt; }
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+
+function setWho(v){ localStorage.setItem('hr_who', v); }
+
+/* ================= PERSISTENCIA ================= */
+const WARNTEXT = {
+  nofunc: 'El guardado compartido no está activo en este despliegue: no existe la función /api/state. Sube TODOS los archivos del proyecto (carpetas api/ y netlify/, netlify.toml y package.json) y vuelve a desplegar.',
+  noblob: 'Falta un paso en Vercel: Storage → Create Database → Blob → Connect Project → y luego Redeploy. Mientras tanto los cambios se guardan solo en este dispositivo.',
+  net: 'Sin conexión con el guardado compartido: los cambios se están guardando solo en este dispositivo. Reintentando…',
+  server: 'El guardado compartido devolvió un error: los cambios se guardan solo en este dispositivo. Reintentando…',
+  sbauth: 'La URL o la clave (anon key) de Supabase en config.js no son válidas. Revisa que copiaste ambas desde Supabase → Settings → API. Mientras tanto se guarda solo en este dispositivo.',
+  sbtable: 'Falta crear la tabla en Supabase: abre el SQL Editor de tu proyecto y ejecuta el código del archivo INSTRUCCIONES-SUPABASE.md. Mientras tanto se guarda solo en este dispositivo.'
+};
+function showWarn(code){ const w=$('warnbar');
+  w.innerHTML = '<span>'+esc(WARNTEXT[code]||WARNTEXT.net)+'</span> <button class="btn small" style="margin-left:10px" onclick="runDiag()">🔍 Ejecutar diagnóstico</button>';
+  w.classList.add('show'); }
+function hideWarn(){ $('warnbar').classList.remove('show'); }
+
+async function fetchRemote(){
+  if(MODE==='supabase'){
+    let r;
+    try{ r = await sbFetch('/rest/v1/kv?k=eq.state&select=v', {cache:'no-store'}); }
+    catch(e){ throw {code:'net'}; }
+    if(!r.ok) throw {code: await sbErrorCode(r)};
+    const rows = await r.json();
+    if(rows.length && rows[0].v && Array.isArray(rows[0].v.models)) return {exists:true, state: rows[0].v};
+    return {exists:false};
+  }
+  let r;
+  try{ r = await fetch('/api/state', {cache:'no-store'}); }
+  catch(e){ throw {code:'net'}; }
+  if(r.status===404) throw {code:'nofunc'};
+  let j = null;
+  try{ j = await r.json(); }
+  catch(e){ throw {code: r.ok ? 'server' : 'nofunc'}; }
+  if(!r.ok) throw {code: (j && j.code)==='blob-not-configured' ? 'noblob' : 'server'};
+  return j;
+}
+
+async function fetchRemoteVersion(){  // consulta mínima: solo el número de versión
+  if(MODE!=='supabase') return null;
+  const r = await sbFetch('/rest/v1/kv?k=eq.state&select=' + encodeURIComponent('version:v->>version'), {cache:'no-store'});
+  if(!r.ok) throw {code: await sbErrorCode(r)};
+  const rows = await r.json();
+  return rows.length ? parseInt(rows[0].version||'0', 10) : 0;
+}
+
+async function loadPhotos(){
+  if(MODE!=='supabase') return;
+  try{
+    const r = await sbFetch('/rest/v1/kv?k=like.' + encodeURIComponent('foto:*') + '&select=k,v', {cache:'no-store'});
+    if(!r.ok) return;
+    const rows = await r.json();
+    photoCache = {};
+    for(const row of rows){ if(row.v && row.v.data) photoCache[row.k.slice(5)] = row.v.data; }
+  }catch(e){}
+}
+function photoSrc(m){
+  if(m.photo && m.photo.indexOf('sb:')===0) return photoCache[m.id] || '';
+  return m.photo || '';
+}
+
+async function loadState(){
+  $('who').value = localStorage.getItem('hr_who')||'';
+  try{
+    const j = await fetchRemote();
+    remoteOK = true;
+    if(j.exists && j.state && Array.isArray(j.state.models)){ state = j.state; }
+    else {
+      // Nube vacía: recuperar los datos existentes en vez de volver al seed
+      let recovered = null;
+      if(MODE==='supabase'){
+        try{  // migración automática desde el guardado anterior (/api/state) si aún responde
+          const r = await fetch('/api/state', {cache:'no-store'});
+          if(r.ok){ const old = await r.json(); if(old.exists && old.state && Array.isArray(old.state.models)) recovered = old.state; }
+        }catch(e){}
+      }
+      if(!recovered){
+        const local = localStorage.getItem('hr_state');
+        if(local){ try{ const ls = JSON.parse(local); if(ls && Array.isArray(ls.models)) recovered = ls; }catch(e){} }
+      }
+      state = recovered || freshSeed();
+      await saveRemote(true);
+      if(recovered) toast('Datos existentes migrados al nuevo guardado ✓');
+    }
+  }catch(e){
+    remoteOK = false;
+    showWarn(e.code);
+    const local = localStorage.getItem('hr_state');
+    state = local ? JSON.parse(local) : freshSeed();
+  }
+  migrate();
+  await loadPhotos();
+  migratePhotos();
+  currentTab = state.models[0] ? state.models[0].id : 'TAREAS';
+  render();
+  setChip('saved', remoteOK ? 'Guardado ✓' : 'Solo local');
+  startPolling();
+  startReconnect();
+}
+
+async function migratePhotos(){
+  // Fotos incrustadas en el estado (modo antiguo) → fila propia en Supabase; el estado queda liviano
+  if(MODE!=='supabase' || !remoteOK) return;
+  let moved = false;
+  for(const m of state.models){
+    if(m.photo && m.photo.indexOf('data:')===0){
+      try{
+        const ok = await savePhotoRow(m.id, m.photo);
+        if(ok){ photoCache[m.id] = m.photo; m.photo = 'sb:' + m.id; moved = true; }
+      }catch(e){}
+    }
+  }
+  if(moved){ markDirty(); render(); }
+}
+async function savePhotoRow(id, dataUrl){
+  const r = await sbFetch('/rest/v1/kv', {method:'POST',
+    headers:{ Prefer:'resolution=merge-duplicates' },
+    body: JSON.stringify([{ k:'foto:'+id, v:{ data:dataUrl } }])});
+  return r.ok;
+}
+
+function startReconnect(){
+  setInterval(async ()=>{
+    if(remoteOK) return;
+    try{
+      const j = await fetchRemote();
+      remoteOK = true;
+      hideWarn();
+      if(j.exists && j.state && (j.state.version||0) > (state.version||0) && !dirty){
+        state = j.state; migrate(); render();
+      } else {
+        await saveRemote(true);  // empujar lo editado localmente a la nube
+      }
+      setChip('saved','Guardado ✓');
+      toast('Guardado compartido conectado ✓');
+    }catch(e){ showWarn(e.code); }
+  }, 15000);
+}
+function freshSeed(){ return JSON.parse(JSON.stringify(window.SEED)); }
+function migrate(){
+  state.catalogs = state.catalogs || {};
+  state.catalogs.platforms = state.catalogs.platforms || [];
+  state.catalogs.actions = state.catalogs.actions || [];
+  state.catalogs.toys = state.catalogs.toys || [];
+  state.catalogs.skills = state.catalogs.skills || [];
+  state.tasks = state.tasks || {shifts:[]};
+  state.version = state.version || 1;
+  for(const m of state.models){
+    m.monitoring = m.monitoring || {days:{},revision:'',report:'',fecha:'',monitor:''};
+    for(const d of DAYS) m.monitoring.days[d] = m.monitoring.days[d] || [];
+    m.toys = m.toys || []; m.skills = m.skills || [];
+    m.data = m.data || {};
+  }
+}
+async function saveRemote(silent){
+  clearTimeout(saveTimer);
+  state.version = (state.version||1) + 1;
+  state.updatedAt = new Date().toISOString();
+  state.updatedBy = localStorage.getItem('hr_who')||'anónimo';
+  localStorage.setItem('hr_state', JSON.stringify(state));
+  if(!remoteOK){ dirty=false; setChip('error','Solo local — sin guardado compartido'); return; }
+  try{
+    let r;
+    if(MODE==='supabase'){
+      r = await sbFetch('/rest/v1/kv', {method:'POST',
+        headers:{ Prefer:'resolution=merge-duplicates' },
+        body: JSON.stringify([{ k:'state', v: state }])});
+    } else {
+      r = await fetch('/api/state', {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(state)});
+    }
+    if(!r.ok) throw new Error('http '+r.status);
+    dirty = false;
+    if(!silent) setChip('saved','Guardado ✓');
+  }catch(e){
+    setChip('error','Error al guardar — reintentando');
+    setTimeout(saveRemote, 4000);
+  }
+}
+function startPolling(){
+  if(polling) clearInterval(polling);
+  polling = setInterval(async ()=>{
+    if(dirty || !remoteOK || document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    try{
+      if(MODE==='supabase'){
+        const rv = await fetchRemoteVersion();
+        if(rv===null || rv <= (state.version||0)) return;
+      }
+      const j = await fetchRemote();
+      if(j.exists && j.state && (j.state.version||0) > (state.version||0)){
+        state = j.state; migrate(); await loadPhotos(); render();
+        toast('Actualizado con cambios de ' + (state.updatedBy||'otro usuario'));
+      }
+    }catch(e){}
+  }, 12000);
+}
+
+/* ================= CATÁLOGOS TRANSVERSALES ================= */
+function ensureCatalog(list, value){
+  const v = String(value||'').trim();
+  if(v && !state.catalogs[list].includes(v)){ state.catalogs[list].push(v); state.catalogs[list].sort(); renderDatalists(); }
+}
+function renderDatalists(){
+  $('dl-actions').innerHTML = state.catalogs.actions.map(a=>`<option value="${esc(a)}">`).join('');
+  $('dl-toys').innerHTML = state.catalogs.toys.map(a=>`<option value="${esc(a)}">`).join('');
+  $('dl-skills').innerHTML = state.catalogs.skills.map(a=>`<option value="${esc(a)}">`).join('');
+}
+function platOf(m){ return state.catalogs.platforms.find(p=>p.id===m.platformId) || state.catalogs.platforms[0] || {id:'x',name:'—',color:'#888',template:'tokens'}; }
+
+/* ================= RENDER GENERAL ================= */
+function render(){
+  renderTabs();
+  const main = $('main');
+  if(currentTab === 'TAREAS'){ main.innerHTML = renderTasks(); }
+  else{
+    const mi = state.models.findIndex(m=>m.id===currentTab);
+    if(mi<0){ currentTab = state.models[0] ? state.models[0].id : 'TAREAS'; return render(); }
+    main.innerHTML = renderModel(mi);
+  }
+  if(!$('dl-actions')){
+    document.body.insertAdjacentHTML('beforeend',
+      '<datalist id="dl-actions"></datalist><datalist id="dl-toys"></datalist><datalist id="dl-skills"></datalist>');
+  }
+  renderDatalists();
+}
+function renderTabs(){
+  $('tabs').innerHTML = state.models.map(m=>{
+    const p = platOf(m);
+    return `<button class="tab ${currentTab===m.id?'active':''}" onclick="go('${m.id}')">
+      <span class="dot" style="background:${esc(p.color)}"></span>${esc(m.name)}</button>`;
+  }).join('') +
+  `<button class="tab special ${currentTab==='TAREAS'?'active':''}" onclick="go('TAREAS')">☰ TAREAS</button>`;
+}
+function go(id){ currentTab=id; render(); window.scrollTo({top:0}); }
+
+/* ================= HOJA DE MODELO ================= */
+function renderModel(mi){
+  const m = state.models[mi];
+  const p = platOf(m);
+  const platOpts = state.catalogs.platforms.map(pl=>`<option value="${pl.id}" ${pl.id===m.platformId?'selected':''}>${esc(pl.name)}</option>`).join('');
+  let html = `
+  <div class="band" style="--platcolor:${esc(p.color)}">
+    ${photoSrc(m)
+      ? `<img class="photo" src="${esc(photoSrc(m))}" onclick="pickPhoto(${mi})" title="Cambiar foto">`
+      : `<div class="photo empty" onclick="pickPhoto(${mi})">Subir<br>foto</div>`}
+    <div style="flex:1;min-width:220px">
+      <div class="name"><input value="${esc(m.name)}" oninput="U('models.${mi}.name',this.value)" onchange="render()"></div>
+      <div class="platrow">
+        <select onchange="changePlatform(${mi}, this.value)">${platOpts}</select>
+        <span class="platlabel"><input value="${esc(m.platformLabel||p.name)}" placeholder="etiqueta visible"
+          oninput="U('models.${mi}.platformLabel',this.value)"></span>
+      </div>
+    </div>
+    <button class="btn small danger" onclick="removeModel(${mi})">Eliminar hoja</button>
+  </div>`;
+
+  /* Habilidades */
+  html += `<div class="card"><div class="hd"><h2>Habilidades</h2><span class="spacer"></span>
+    <button class="btn small" onclick="addSkill(${mi})">+ Habilidad</button></div><div class="bd">
+    <table class="skilltable"><tr><th>Habilidad</th><th>Nivel</th><th>Observaciones</th><th>Recomendaciones</th><th></th></tr>`;
+  m.skills.forEach((sk,si)=>{
+    let starsHtml=''; for(let n=1;n<=5;n++) starsHtml += `<button class="${n<=sk.stars?'on':''}" onclick="setStars(${mi},${si},${n})">★</button>`;
+    html += `<tr>
+      <td><input list="dl-skills" value="${esc(sk.name)}" oninput="U('models.${mi}.skills.${si}.name',this.value)" onchange="ensureCatalog('skills',this.value)"></td>
+      <td class="stars">${starsHtml}</td>
+      <td><textarea oninput="U('models.${mi}.skills.${si}.obs',this.value)">${esc(sk.obs)}</textarea></td>
+      <td><textarea oninput="U('models.${mi}.skills.${si}.rec',this.value)">${esc(sk.rec)}</textarea></td>
+      <td><button class="rowdel" onclick="delItem('models.${mi}.skills',${si})">✕</button></td></tr>`;
+  });
+  html += `</table></div></div>`;
+
+  /* Inventario juguetes */
+  html += `<div class="card"><div class="hd"><h2>Inventario juguetes</h2>
+    <span class="hint">los elementos nuevos quedan disponibles en todas las hojas</span></div><div class="bd"><div class="chips">`;
+  m.toys.forEach((t,ti)=>{ html += `<span class="chip">${esc(t)}<button onclick="delItem('models.${mi}.toys',${ti})">✕</button></span>`; });
+  html += `<input list="dl-toys" placeholder="+ añadir juguete y Enter" onkeydown="if(event.key==='Enter'){addToy(${mi},this.value);this.value=''}">
+    </div></div></div>`;
+
+  /* Secciones por plantilla */
+  html += (p.template==='gold') ? renderGold(mi) : renderTokens(mi);
+
+  /* Monitoreo */
+  html += renderMonitoring(mi);
+  return html;
+}
+function changePlatform(mi, pid){
+  const m = state.models[mi]; m.platformId = pid;
+  const p = platOf(m); m.platformLabel = p.name;
+  ensureTemplateData(m, p.template);
+  markDirty(); render();
+}
+function ensureTemplateData(m, tpl){
+  m.data = m.data || {};
+  if(tpl==='gold'){
+    m.data.goldShow = m.data.goldShow || {description:'',meta:'',entry:'',duration:'',preshow:''};
+    m.data.goldStrategy = m.data.goldStrategy||''; m.data.freeStrategy = m.data.freeStrategy||'';
+    m.data.prices = m.data.prices || [{label:'Privado',a:'',b:''},{label:'Exclusivo',a:'',b:''},
+      {label:'Block session',a:'15 min',b:''},{label:'Block session',a:'30 min',b:''},{label:'Block session',a:'45 min',b:''},{label:'Block session',a:'60 min',b:''}];
+    m.data.stats = m.data.stats || [{label:'Tags',value:'',date:''},{label:'Favoritos',value:'',date:''},{label:'Videos',value:'',date:''},{label:'Kwikys',value:'',date:''}];
+  }else{
+    m.data.showDescription = m.data.showDescription||'';
+    m.data.goals = m.data.goals && m.data.goals.sets ? m.data.goals : {labels:['META 1','META 2','META 3','META 4','META 5'],
+      sets: Array.from({length:5},()=>({items:Array.from({length:5},()=>({desc:'',price:''}))}))};
+    m.data.prices = m.data.prices || [{label:'Privado',a:'',b:''},{label:'Exclusivo',a:'',b:''},{label:'Espiar',a:'',b:''}];
+    m.data.stats = m.data.stats || [{label:'Favoritos',value:'',date:''}];
+  }
+  m.data.growth = m.data.growth || [];
+}
+
+/* --- plantilla tokens: Stripchat / Chaturbate --- */
+function renderTokens(mi){
+  const m = state.models[mi]; ensureTemplateData(m,'tokens');
+  const d = m.data;
+  let html = `<div class="card"><div class="hd"><h2>Desarrollo del show</h2></div><div class="bd">
+    <textarea style="min-height:90px" oninput="U('models.${mi}.data.showDescription',this.value)">${esc(d.showDescription)}</textarea></div></div>`;
+
+  /* Metas: filas = metas, columnas = 5 sets */
+  html += `<div class="card"><div class="hd"><h2>Precios metas</h2><span class="hint">5 sets de show</span>
+    <span class="spacer"></span><button class="btn small" onclick="addGoalRow(${mi})">+ Meta</button></div>
+    <div class="bd goalswrap"><table class="goals"><tr><th></th>`;
+  for(let sIdx=0;sIdx<5;sIdx++) html += `<th colspan="2">Set ${sIdx+1}</th>`;
+  html += `<th></th></tr>`;
+  d.goals.labels.forEach((lab,ri)=>{
+    html += `<tr><td class="metalabel"><input value="${esc(lab)}" oninput="U('models.${mi}.data.goals.labels.${ri}',this.value)"></td>`;
+    for(let sIdx=0;sIdx<5;sIdx++){
+      const it = d.goals.sets[sIdx].items[ri] || (d.goals.sets[sIdx].items[ri]={desc:'',price:''});
+      html += `<td><textarea oninput="U('models.${mi}.data.goals.sets.${sIdx}.items.${ri}.desc',this.value)">${esc(it.desc)}</textarea></td>
+               <td class="price"><input value="${esc(it.price)}" placeholder="tk" oninput="U('models.${mi}.data.goals.sets.${sIdx}.items.${ri}.price',this.value)"></td>`;
+    }
+    html += `<td><button class="rowdel" onclick="delGoalRow(${mi},${ri})">✕</button></td></tr>`;
+  });
+  html += `</table></div></div>`;
+
+  html += `<div class="grid3">
+    ${priceCard(mi,'Precios','Tarifa','Detalle')}
+    ${statsCard(mi)}
+    ${growthCard(mi)}
+  </div>`;
+  return html;
+}
+
+/* --- plantilla gold: Streamate --- */
+function renderGold(mi){
+  const m = state.models[mi]; ensureTemplateData(m,'gold');
+  const d = m.data, g = d.goldShow;
+  let html = `<div class="grid2">
+  <div class="card"><div class="hd"><h2>Gold show</h2></div><div class="bd">
+    <div class="fieldrow"><label>Descripción</label><textarea oninput="U('models.${mi}.data.goldShow.description',this.value)">${esc(g.description)}</textarea></div>
+    <div class="fieldrow"><label>Meta del show</label><input value="${esc(g.meta)}" oninput="U('models.${mi}.data.goldShow.meta',this.value)"></div>
+    <div class="fieldrow"><label>Precio de entrada</label><input value="${esc(g.entry)}" oninput="U('models.${mi}.data.goldShow.entry',this.value)"></div>
+    <div class="fieldrow"><label>Duración del show</label><input value="${esc(g.duration)}" oninput="U('models.${mi}.data.goldShow.duration',this.value)"></div>
+    <div class="fieldrow"><label>Tiempo de pre show</label><input value="${esc(g.preshow)}" oninput="U('models.${mi}.data.goldShow.preshow',this.value)"></div>
+  </div></div>
+  <div class="card"><div class="hd"><h2>Estrategias</h2></div><div class="bd">
+    <div class="fieldrow"><label>Gold show</label><textarea style="min-height:80px" oninput="U('models.${mi}.data.goldStrategy',this.value)">${esc(d.goldStrategy)}</textarea></div>
+    <div class="fieldrow"><label>Free chat</label><textarea style="min-height:80px" oninput="U('models.${mi}.data.freeStrategy',this.value)">${esc(d.freeStrategy)}</textarea></div>
+  </div></div></div>`;
+  html += `<div class="grid3">
+    ${priceCard(mi,'Precios dinámicos','Mín / valor','Máx')}
+    ${statsCard(mi)}
+    ${growthCard(mi)}
+  </div>`;
+  return html;
+}
+
+/* --- tarjetas compartidas --- */
+function priceCard(mi, title, colA, colB){
+  const prices = state.models[mi].data.prices;
+  let rows = prices.map((pr,pi)=>`<tr>
+    <td><input value="${esc(pr.label)}" oninput="U('models.${mi}.data.prices.${pi}.label',this.value)"></td>
+    <td><input value="${esc(pr.a)}" placeholder="${esc(colA)}" oninput="U('models.${mi}.data.prices.${pi}.a',this.value)"></td>
+    <td><input value="${esc(pr.b)}" placeholder="${esc(colB)}" oninput="U('models.${mi}.data.prices.${pi}.b',this.value)"></td>
+    <td><button class="rowdel" onclick="delItem('models.${mi}.data.prices',${pi})">✕</button></td></tr>`).join('');
+  return `<div class="card"><div class="hd"><h2>${esc(title)}</h2><span class="spacer"></span>
+    <button class="btn small" onclick="pushItem('models.${mi}.data.prices',{label:'',a:'',b:''})">+ Fila</button></div>
+    <div class="bd"><table class="minitable">${rows}</table></div></div>`;
+}
+function statsCard(mi){
+  const stats = state.models[mi].data.stats;
+  let rows = stats.map((st,si)=>`<tr>
+    <td><input value="${esc(st.label)}" oninput="U('models.${mi}.data.stats.${si}.label',this.value)"></td>
+    <td><input value="${esc(st.value)}" placeholder="valor" oninput="U('models.${mi}.data.stats.${si}.value',this.value)"></td>
+    <td><input value="${esc(st.date)}" placeholder="fecha revisión" oninput="U('models.${mi}.data.stats.${si}.date',this.value)"></td>
+    <td><button class="rowdel" onclick="delItem('models.${mi}.data.stats',${si})">✕</button></td></tr>`).join('');
+  return `<div class="card"><div class="hd"><h2>Stats</h2><span class="spacer"></span>
+    <button class="btn small" onclick="pushItem('models.${mi}.data.stats',{label:'',value:'',date:''})">+ Stat</button></div>
+    <div class="bd"><table class="minitable">${rows}</table></div></div>`;
+}
+function growthCard(mi){
+  const g = state.models[mi].data.growth;
+  let items = g.map((tx,gi)=>`<div class="item">
+    <textarea oninput="U('models.${mi}.data.growth.${gi}',this.value)">${esc(tx)}</textarea>
+    <button class="rowdel" onclick="delItem('models.${mi}.data.growth',${gi})">✕</button></div>`).join('');
+  return `<div class="card"><div class="hd"><h2>Acciones de crecimiento</h2><span class="spacer"></span>
+    <button class="btn small" onclick="pushItem('models.${mi}.data.growth','')">+ Acción</button></div>
+    <div class="bd sectionlist">${items || '<div class="empty">Sin acciones aún</div>'}</div></div>`;
+}
+
+/* --- monitoreo --- */
+function renderMonitoring(mi){
+  const mon = state.models[mi].monitoring;
+  let daysHtml = DAYS.map(d=>{
+    const slots = mon.days[d].map((sl,si)=>`
+      <div class="slot">
+        <input type="checkbox" ${sl.done?'checked':''} onchange="UC('models.${mi}.monitoring.days.${d}.${si}.done',this.checked)" title="Revisado">
+        <div class="slotmain">
+          <input list="dl-actions" value="${esc(sl.action)}" placeholder="acción"
+            oninput="U('models.${mi}.monitoring.days.${d}.${si}.action',this.value)" onchange="ensureCatalog('actions',this.value)">
+          <input class="obs" value="${esc(sl.obs)}" placeholder="observación"
+            oninput="U('models.${mi}.monitoring.days.${d}.${si}.obs',this.value)">
+        </div>
+        <button class="rowdel" onclick="delItem('models.${mi}.monitoring.days.${d}',${si})">✕</button>
+      </div>`).join('');
+    return `<div class="day"><h3>${d}</h3>${slots}
+      <button class="addslot" onclick="pushItem('models.${mi}.monitoring.days.${d}',{action:'',done:false,obs:''})">+ añadir acción</button></div>`;
+  }).join('');
+  return `<div class="card"><div class="hd"><h2>Tareas monitoreo</h2></div><div class="bd">
+    <div class="days">${daysHtml}</div>
+    <div class="grid2" style="margin-top:16px">
+      <div><div class="fieldrow"><label>Revisión</label><textarea oninput="U('models.${mi}.monitoring.revision',this.value)">${esc(mon.revision)}</textarea></div></div>
+      <div><div class="fieldrow"><label>Reporte sobre transmisión</label><textarea oninput="U('models.${mi}.monitoring.report',this.value)">${esc(mon.report)}</textarea></div></div>
+    </div>
+    <div class="grid2">
+      <div class="fieldrow"><label>Fecha</label><input value="${esc(mon.fecha)}" oninput="U('models.${mi}.monitoring.fecha',this.value)"></div>
+      <div class="fieldrow"><label>Monitor</label><input value="${esc(mon.monitor)}" oninput="U('models.${mi}.monitoring.monitor',this.value)"></div>
+    </div></div></div>`;
+}
+
+/* ================= VISTA TAREAS ================= */
+function renderTasks(){
+  let html = `<div style="padding-top:6px"></div>`;
+  state.tasks.shifts.forEach((sh,shi)=>{
+    let cols = sh.models.map((mo,ci)=>`<th><div class="mname">
+      <input list="dl-modelnames" value="${esc(mo.name)}" oninput="U('tasks.shifts.${shi}.models.${ci}.name',this.value)">
+      <button class="rowdel" title="Quitar columna" onclick="removeTaskCol(${shi},${ci})">✕</button></div></th>`).join('');
+    let rows = DAYS.map(d=>{
+      let cells = sh.models.map((mo,ci)=>{
+        mo.days[d] = mo.days[d] || [];
+        const items = mo.days[d].map((t,ti)=>`<div class="taskitem">
+          <input list="dl-actions" value="${esc(t)}" oninput="U('tasks.shifts.${shi}.models.${ci}.days.${d}.${ti}',this.value)" onchange="ensureCatalog('actions',this.value)">
+          <button class="rowdel" onclick="delItem('tasks.shifts.${shi}.models.${ci}.days.${d}',${ti})">✕</button></div>`).join('');
+        return `<td>${items}<button class="addslot" onclick="pushItem('tasks.shifts.${shi}.models.${ci}.days.${d}','')">+ tarea</button></td>`;
+      }).join('');
+      return `<tr><td class="daycol">${d}</td>${cells}</tr>`;
+    }).join('');
+    html += `<div class="shift">
+      <div class="shifthd"><h2>${esc(sh.name)}</h2><div class="rule"></div>
+        <button class="btn small" onclick="addTaskCol(${shi})">+ Modelo en ${esc(sh.name.toLowerCase())}</button></div>
+      <div class="taskswrap"><table class="tasks"><tr><th class="daycol">Día</th>${cols}</tr>${rows}</table></div>
+    </div>`;
+  });
+  html += `<datalist id="dl-modelnames">${state.models.map(m=>`<option value="${esc(m.name)}">`).join('')}</datalist>`;
+  return html;
+}
+function addTaskCol(shi){
+  const days={}; DAYS.forEach(d=>days[d]=[]);
+  state.tasks.shifts[shi].models.push({name:'', days});
+  markDirty(); render();
+}
+function removeTaskCol(shi,ci){
+  const mo = state.tasks.shifts[shi].models[ci];
+  if(!confirm(`¿Quitar a "${mo.name||'esta columna'}" del turno?`)) return;
+  state.tasks.shifts[shi].models.splice(ci,1); markDirty(); render();
+}
+
+/* ================= ACCIONES ESTRUCTURALES ================= */
+function pushItem(path,item){ getPath(path).push(typeof item==='object'?JSON.parse(JSON.stringify(item)):item); markDirty(); render(); }
+function delItem(path,idx){ getPath(path).splice(idx,1); markDirty(); render(); }
+function setStars(mi,si,n){
+  const sk = state.models[mi].skills[si];
+  sk.stars = (sk.stars===n)? n-1 : n;
+  markDirty(); render();
+}
+function addSkill(mi){ state.models[mi].skills.push({name:'',stars:0,obs:'',rec:''}); markDirty(); render(); }
+function addToy(mi,v){
+  v = String(v||'').trim(); if(!v) return;
+  state.models[mi].toys.push(v); ensureCatalog('toys',v); markDirty(); render();
+}
+function addGoalRow(mi){
+  const g = state.models[mi].data.goals;
+  g.labels.push('META '+(g.labels.length+1));
+  g.sets.forEach(s=>s.items.push({desc:'',price:''}));
+  markDirty(); render();
+}
+function delGoalRow(mi,ri){
+  const g = state.models[mi].data.goals;
+  g.labels.splice(ri,1); g.sets.forEach(s=>s.items.splice(ri,1));
+  markDirty(); render();
+}
+function addModel(){
+  const name = prompt('Nombre de la modelo:'); if(!name) return;
+  const p = state.catalogs.platforms[0];
+  const m = {id:uid(), name:name.trim(), platformId:p.id, platformLabel:p.name, photo:'',
+    skills: state.catalogs.skills.map(s=>({name:s,stars:0,obs:'',rec:''})),
+    toys:[], data:{}, monitoring:{days:{},revision:'',report:'',fecha:'',monitor:''}};
+  DAYS.forEach(d=>m.monitoring.days[d]=[]);
+  ensureTemplateData(m, p.template);
+  state.models.push(m); currentTab=m.id; markDirty(); render();
+}
+function removeModel(mi){
+  const m = state.models[mi];
+  if(!confirm(`¿Eliminar la hoja de "${m.name}"? Esta acción no se puede deshacer.`)) return;
+  state.models.splice(mi,1);
+  currentTab = state.models[0]? state.models[0].id : 'TAREAS';
+  markDirty(); render();
+}
+
+/* ================= FOTO ================= */
+function pickPhoto(mi){
+  const inp = document.createElement('input');
+  inp.type='file'; inp.accept='image/*';
+  inp.onchange = async ()=>{
+    const f = inp.files[0]; if(!f) return;
+    toast('Procesando foto…');
+    const dataUrl = await resizeImage(f, 640, .85);
+    const m = state.models[mi];
+    if(MODE==='supabase'){
+      photoCache[m.id] = dataUrl;
+      m.photo = 'sb:' + m.id;
+      if(remoteOK){ try{ await savePhotoRow(m.id, dataUrl); }catch(e){} }
+      markDirty(); render();
+      return;
+    }
+    let url = dataUrl;
+    if(remoteOK){
+      try{
+        const r = await fetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({name: m.name, dataUrl})});
+        const j = await r.json();
+        if(j.url) url = j.url;
+      }catch(e){}
+    }
+    m.photo = url; markDirty(); render();
+  };
+  inp.click();
+}
+function resizeImage(file, max, q){
+  return new Promise(res=>{
+    const img = new Image();
+    img.onload = ()=>{
+      const sc = Math.min(1, max/Math.max(img.width,img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      res(c.toDataURL('image/jpeg',q));
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+/* ================= CATÁLOGOS (modal) ================= */
+function openCatalogs(){
+  const c = state.catalogs;
+  const platRows = c.platforms.map((p,pi)=>`<div class="platitem">
+    <input value="${esc(p.name)}" oninput="U('catalogs.platforms.${pi}.name',this.value)" onchange="render()">
+    <input type="color" value="${esc(p.color)}" oninput="U('catalogs.platforms.${pi}.color',this.value)" onchange="render()">
+    <select onchange="U('catalogs.platforms.${pi}.template',this.value)">
+      <option value="tokens" ${p.template==='tokens'?'selected':''}>Metas y tokens</option>
+      <option value="gold" ${p.template==='gold'?'selected':''}>Gold show</option>
+    </select>
+    <button class="rowdel" onclick="delPlatform(${pi})">✕</button></div>`).join('');
+  const simpleList = (list) => c[list].map((v,vi)=>`<span class="chip">${esc(v)}
+    <button onclick="delCatalogItem('${list}',${vi})">✕</button></span>`).join('');
+  $('modalroot').innerHTML = `<div class="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h2>Catálogos transversales</h2>
+    <div class="sub">Lo que añadas aquí queda disponible en todas las hojas, actuales y futuras.</div>
+    <div class="catsec"><h3>Plataformas</h3>${platRows}
+      <div class="addline"><input id="np-name" placeholder="Nombre de plataforma">
+      <button class="btn" onclick="addPlatform()">Añadir</button></div></div>
+    <div class="catsec"><h3>Acciones de monitoreo / tareas</h3><div class="chips">${simpleList('actions')}</div>
+      <div class="addline"><input id="nc-actions" placeholder="Nueva acción"><button class="btn" onclick="addCatalogItem('actions')">Añadir</button></div></div>
+    <div class="catsec"><h3>Juguetes</h3><div class="chips">${simpleList('toys')}</div>
+      <div class="addline"><input id="nc-toys" placeholder="Nuevo juguete"><button class="btn" onclick="addCatalogItem('toys')">Añadir</button></div></div>
+    <div class="catsec"><h3>Habilidades base (para hojas nuevas)</h3><div class="chips">${simpleList('skills')}</div>
+      <div class="addline"><input id="nc-skills" placeholder="Nueva habilidad"><button class="btn" onclick="addCatalogItem('skills')">Añadir</button></div></div>
+    <div style="text-align:right"><button class="btn gold" onclick="closeModal()">Listo</button></div>
+  </div></div>`;
+}
+function closeModal(){ $('modalroot').innerHTML=''; render(); }
+function addPlatform(){
+  const name = $('np-name').value.trim(); if(!name) return;
+  state.catalogs.platforms.push({id:uid(), name:name.toUpperCase(), color:'#d4af37', template:'tokens'});
+  markDirty(); openCatalogs();
+}
+function delPlatform(pi){
+  const p = state.catalogs.platforms[pi];
+  if(state.models.some(m=>m.platformId===p.id)){ alert('Hay hojas usando esta plataforma. Cámbialas primero.'); return; }
+  state.catalogs.platforms.splice(pi,1); markDirty(); openCatalogs();
+}
+function addCatalogItem(list){
+  const v = $('nc-'+list).value.trim(); if(!v) return;
+  ensureCatalog(list, v); markDirty(); openCatalogs();
+}
+function delCatalogItem(list,vi){ state.catalogs[list].splice(vi,1); markDirty(); openCatalogs(); }
+
+/* ================= DIAGNÓSTICO EN VIVO ================= */
+async function runDiag(){
+  $('modalroot').innerHTML = `<div class="overlay"><div class="modal"><h2>Diagnóstico del guardado</h2>
+    <div class="sub">Probando cada paso del guardado compartido…</div></div></div>`;
+  let html;
+  const row = (ok,label,fix)=>`<div style="margin-bottom:9px">${ok?'✅':'❌'} <b>${label}</b>` +
+    (ok?'':`<div style="font-size:12px;color:var(--muted);margin:3px 0 0 24px">${fix}</div>`) + `</div>`;
+  if(MODE==='supabase'){
+    html = row(true,'Configuración de Supabase presente en config.js','');
+    let conn=false, tabla=false, escritura=false, lectura=false, err='';
+    try{
+      const r = await sbFetch('/rest/v1/kv?select=k&limit=1', {cache:'no-store'});
+      if(r.ok){ conn=true; tabla=true; }
+      else{ const c = await sbErrorCode(r); conn = (c!=='sbauth'); tabla = (c!=='sbtable') && conn; err=c; }
+    }catch(e){ err='net'; }
+    html += row(conn,'Conexión y credenciales válidas','Revisa en config.js la SUPABASE_URL y la SUPABASE_KEY (anon key): cópialas de Supabase → tu proyecto → Settings → API.');
+    if(conn) html += row(tabla,'Tabla kv creada','Abre tu proyecto en Supabase → SQL Editor → pega y ejecuta el código del archivo INSTRUCCIONES-SUPABASE.md → Run.');
+    if(conn && tabla){
+      const marca = 'diag-'+Date.now();
+      try{
+        const w = await sbFetch('/rest/v1/kv', {method:'POST', headers:{Prefer:'resolution=merge-duplicates'},
+          body: JSON.stringify([{k:'diag', v:{t:marca}}])});
+        escritura = w.ok;
+        if(escritura){
+          const g = await sbFetch('/rest/v1/kv?k=eq.diag&select=v', {cache:'no-store'});
+          const rows = g.ok ? await g.json() : [];
+          lectura = !!(rows.length && rows[0].v && rows[0].v.t===marca);
+          sbFetch('/rest/v1/kv?k=eq.diag', {method:'DELETE'}).catch(()=>{});
+        }
+      }catch(e){}
+      html += row(escritura,'Escritura en la nube','Las políticas de la tabla no permiten escribir: ejecuta COMPLETO el código SQL de INSTRUCCIONES-SUPABASE.md (incluye los permisos).');
+      if(escritura) html += row(lectura,'Lectura de lo escrito','La lectura no coincidió; repite la prueba.');
+    }
+    if(conn && tabla && escritura && lectura){
+      html += `<div style="color:var(--ok);margin-top:8px;font-weight:600">✓ Todo en orden: el guardado compartido funciona.</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Recarga la página: el chip debe decir "Guardado ✓". Cada cambio de cualquier usuario queda en Supabase.</div>`;
+    }
+    $('modalroot').innerHTML = `<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal">
+      <h2>Diagnóstico del guardado</h2>
+      <div class="sub">Comprobación en vivo del guardado en Supabase.</div>
+      ${html}
+      <div style="text-align:right;margin-top:14px">
+        <button class="btn" onclick="runDiag()">Repetir prueba</button>
+        <button class="btn gold" onclick="closeModal()">Cerrar</button>
+      </div></div></div>`;
+    return;
+  }
+  try{
+    const r = await fetch('/api/diag', {cache:'no-store'});
+    if(r.status===404) throw {nofunc:true};
+    const d = await r.json();
+    html = row(true,'La función de guardado está desplegada','');
+    html += row(d.token,'Blob store conectado al proyecto',
+      'En vercel.com abre tu proyecto → pestaña <b>Storage</b> → <b>Create Database</b> → <b>Blob</b> → créalo → <b>Connect Project</b> → selecciona este proyecto → después <b>Deployments → ⋯ → Redeploy</b>. Sin este paso Vercel no entrega dónde guardar.');
+    if(d.token){
+      html += row(d.escritura,'Escritura en la nube', 'Error: '+esc(d.error||'desconocido')+'. Haz Redeploy después de conectar el Blob; si persiste, comparte este mensaje.');
+      html += row(d.lectura,'Lectura de lo escrito', 'Error: '+esc(d.error||'la lectura no coincidió con lo escrito'));
+    }
+    if(d.token && d.escritura && d.lectura){
+      html += `<div style="color:var(--ok);margin-top:8px;font-weight:600">✓ Todo en orden: el guardado compartido funciona.</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Recarga la página y el chip debe decir "Guardado ✓". Desde ahí, cada cambio de cualquier usuario queda en la nube.</div>`;
+    }
+  }catch(e){
+    html = `<div>❌ <b>La función /api/diag no existe en este sitio.</b></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px">Causas posibles: el repositorio no incluye la carpeta <b>api/</b> y el <b>package.json</b>, el proyecto no está desplegado en Vercel, o estás abriendo el archivo local en vez de la URL del sitio. Sube TODOS los archivos del zip al repositorio e impórtalo en vercel.com.</div>`;
+  }
+  $('modalroot').innerHTML = `<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <h2>Diagnóstico del guardado</h2>
+    <div class="sub">Comprobación en vivo, paso por paso, del guardado compartido.</div>
+    ${html}
+    <div style="text-align:right;margin-top:14px">
+      <button class="btn" onclick="runDiag()">Repetir prueba</button>
+      <button class="btn gold" onclick="closeModal()">Cerrar</button>
+    </div></div></div>`;
+}
+
+loadState();
+</script>
+</body>
+</html>
